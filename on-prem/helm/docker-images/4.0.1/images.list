@@ -4,6 +4,7 @@ iomete.azurecr.io/iomete/iom-ai-services:4.0.1@sha256:70021ef2c4621de06fa2b6310f
 iomete.azurecr.io/iomete/iom-app:4.0.1@sha256:422d58e16225b1cbc8c3f926b0690bd4ceb57ca7a7d47183832a48701da1b349
 iomete.azurecr.io/iomete/iom-catalog:4.0.1@sha256:e754b333b17b984d75e7feb71766b2c3a50daa4365e0ce11d945a882bea41de5
 iomete.azurecr.io/iomete/iom-cluster:4.0.1@sha256:38d6524acaadf6b67aefc272d99c92dff9118e1b77c8eb2d1fd0eb9b18eb6f0e
+iomete.azurecr.io/iomete/iom-connect-rest-client:1.2.4@sha256:def308aa0fa94a96638115c702d4b2c73a78eb21fefba3a7020746d94c9a7d4f
 iomete.azurecr.io/iomete/iom-core:4.0.1@sha256:16c7e5fdef28d3e86952c4053046c888a59ae7acb37d0029127bbb8c0f5a5337
 iomete.azurecr.io/iomete/iom-data-plane-init:4.0.1@sha256:65bd15722625d35e970e1541fef4bb2be4bd5deb41c0433495acf1a114529b47
 iomete.azurecr.io/iomete/iom-event-stream-proxy:4.0.1@sha256:d7455ecd5f394096154c8b6529ece75cb35df072c7a482f2250e26dadb83a742

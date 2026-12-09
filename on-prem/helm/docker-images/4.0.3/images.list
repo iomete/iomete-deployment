@@ -8,6 +8,7 @@ iomete.azurecr.io/iomete/iom-app:4.0.3@sha256:258a0163eeb072dfcdd1ba633c35365fe3
 iomete.azurecr.io/iomete/iom-catalog-sync:5.1.1@sha256:27928203a3af92babc4e0c4f9ad9d4c843a77bec7596f0699681001e005f9cea
 iomete.azurecr.io/iomete/iom-catalog:4.0.3@sha256:fcfc7238b3a311c4f6198d90999ade221782db37fb05ca4d482148796f2c3b0f
 iomete.azurecr.io/iomete/iom-cluster:4.0.3@sha256:cc919e276700c147491616fbcd7fd456e994a1a56ba0f2ed4e5826f6b78fda95
+iomete.azurecr.io/iomete/iom-connect-rest-client:1.2.4@sha256:def308aa0fa94a96638115c702d4b2c73a78eb21fefba3a7020746d94c9a7d4f
 iomete.azurecr.io/iomete/iom-core:4.0.3@sha256:2daededfea6f68c0a2da69f004700a52fda3728f330ee48d76a0aeed147fd8bb
 iomete.azurecr.io/iomete/iom-data-plane-init:4.0.3@sha256:25a2bfbab885dc1ff154582841605bc74fb3009e8bbbd6ea0be7da431572f03c
 iomete.azurecr.io/iomete/iom-event-stream-proxy:4.0.3@sha256:b7c0a8b16126424761c8e99a433c62ee22a513c8f5089cfd7955f20159a330d9

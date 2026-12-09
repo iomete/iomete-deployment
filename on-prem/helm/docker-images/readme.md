@@ -22,31 +22,20 @@ Mirror the new version before you upgrade, since the cluster needs the new image
 
 ## Requirements
 
-- [skopeo](https://github.com/containers/skopeo/blob/main/install.md) 1.6 or later (the default), or [crane](https://github.com/google/go-containerregistry/blob/main/cmd/crane/README.md).
+- [skopeo](https://github.com/containers/skopeo/blob/main/install.md) 1.6 or later.
 - `make` and a POSIX shell.
 - A machine that can reach both IOMETE's registry and yours. The Makefile copies registry to registry; it doesn't stage images on disk.
 
-Both tools copy registry to registry without a local Docker daemon. They copy every architecture in a multi-arch image and keep its digest, so the mirrored image has the same digest as the one in the list. `docker pull`, `docker tag` and `docker push` can't do that: they keep only your machine's architecture and the pushed image gets a new digest.
+skopeo copies registry to registry without a local Docker daemon. It copies every architecture in a multi-arch image and keep its digest, so the mirrored image has the same digest as the one in the list. `docker pull`, `docker tag` and `docker push` can't do that: they keep only your machine's architecture and the pushed image gets a new digest.
 
 ## Logging in
 
 Log in to the source registry, the one in the list you picked, and to your target registry. Lists for 4.0.x use `iomete.azurecr.io`, which allows anonymous pulls. Lists from 4.1.0 use `iometerelease.azurecr.io`, which needs the pull credentials IOMETE gives you.
 
-With skopeo:
-
 ```shell
 skopeo login iometerelease.azurecr.io
 skopeo login registry.example.com
 ```
-
-With crane:
-
-```shell
-crane auth login iometerelease.azurecr.io -u <username> -p <password>
-crane auth login registry.example.com -u <username> -p <password>
-```
-
-crane also uses credentials saved by `docker login`. If an anonymous pull from `iomete.azurecr.io` fails with `UNAUTHORIZED`, an old saved login for that registry is being sent; log out of it and retry.
 
 ## Copying the images
 
@@ -64,10 +53,7 @@ make VERSION=4.0.3 TARGET_REPO=registry.example.com/iomete
 
 Each image lands at `<TARGET_REPO>/<name>:<tag>`, for example `registry.example.com/iomete/spark:4.1.3-v3`, with the same digest as in the list. The copy stops at the first image that fails. Running it again is safe: layers already in your registry are skipped.
 
-Other options:
-
-- `TOOL=crane` copies with crane instead of skopeo.
-- `COPY_FLAGS` passes extra flags to the copy tool. For a target registry with a self-signed certificate, use `COPY_FLAGS=--dest-cert-dir=/path/to/certs` with skopeo. To allow plain HTTP or skip TLS verification, use `COPY_FLAGS=--dest-tls-verify=false` with skopeo or `COPY_FLAGS=--insecure` with crane.
+`COPY_FLAGS` passes extra flags to `skopeo copy`. For a target registry with a self-signed certificate, use `COPY_FLAGS=--dest-cert-dir=/path/to/certs`. To allow plain HTTP or skip TLS verification, use `COPY_FLAGS=--dest-tls-verify=false`.
 
 ## Pointing IOMETE at your registry
 

@@ -1,25 +1,22 @@
-# Define the target repository
-TARGET_REPO := iomete
+# Usage: make VERSION=4.1.0 TARGET_REPO=registry.example.com/iomete [COPY_FLAGS=...] [DRY_RUN=1]
+VERSION ?=
+TARGET_REPO ?=
+COPY_FLAGS ?=
 
-# Read the list of images from an external file
-IMAGES := $(shell cat images.list)
+LIST := $(VERSION)/images.list
+VERSIONS := $(patsubst %/images.list,%,$(wildcard */images.list))
 
-# Generate a list of indices
-INDICES := $(shell seq 1 $(words $(IMAGES)))
+COPY = skopeo copy --all --preserve-digests $(COPY_FLAGS) docker://$$src docker://$$dst
 
-# Default target
-.PHONY: all
-all: $(INDICES)
-
-# Pattern rule for processing each image
-.PHONY: $(INDICES)
-$(INDICES):
-	$(eval IMAGE=$(word $@,$(IMAGES)))
-	$(eval IMAGE_NAME_TAG=$(shell basename $(IMAGE)))
-	@echo "Processing image $(IMAGE)"
-	# Pull the image from the source repository
-	docker pull $(IMAGE)
-	# Tag the image for the target repository
-	docker tag $(IMAGE) $(TARGET_REPO)/$(IMAGE_NAME_TAG)
-	# Push the image to the target repository
-	docker push $(TARGET_REPO)/$(IMAGE_NAME_TAG)
+.PHONY: mirror
+mirror:
+	@test -n "$(VERSION)" -a -f "$(LIST)" || { echo "Set VERSION to one of: $(VERSIONS)"; exit 1; }
+	@test -n "$(TARGET_REPO)" || { echo "Set TARGET_REPO, e.g. TARGET_REPO=registry.example.com/iomete"; exit 1; }
+	@command -v skopeo >/dev/null || { echo "Install skopeo 1.6 or later: https://github.com/containers/skopeo/blob/main/install.md"; exit 1; }
+	@set -e; for img in $$(cat $(LIST)); do \
+		ref=$${img%@*}; \
+		case $$img in *@*) src=$${ref%:*}@$${img#*@} ;; *) src=$$img ;; esac; \
+		dst=$(TARGET_REPO)/$${ref##*/}; \
+		echo "$(COPY)"; \
+		$(if $(DRY_RUN),,$(COPY);) \
+	done
